@@ -1,0 +1,29 @@
+{
+  "summary": "Full e2e test of APL TELECOM MikroTik hotspot admin. 19/19 backend pytest tests pass (auth cookie/JWT, protected routes, plans CRUD, settings, ad, stats+series, public config/access, mikrotik preview HTML and downloadable ZIP containing all 6 required files with new plan baked in, logout clears cookie). Frontend e2e via Playwright: login redirects to dashboard (Visão geral) with stats cards + 7-day chart; all nav items and logout button present; Planos page lists 3 seeded plans, create/edit/delete flows work and persist; Anúncio page edits + saves title (verified value after save); Configurações saves; Páginas MikroTik shows the preview iframe with the actual generated login.html and the 'Baixar páginas (.zip)' link points to /api/admin/mikrotik/download; logout redirects to /login and protected route /planos also redirects when logged out.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Overview chart", "issues": ["Recharts logs container-size warning 'width(-1) and height(-1)' on first render – not user-visible but noisy. Consider giving the ResponsiveContainer parent an explicit height."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "CORS: allow_origins uses FRONTEND_URL + localhost only, which is fine, but backend also sets samesite='none'; secure=True cookies. Works on the preview HTTPS domain but will break if same app is served over plain HTTP in dev. Not an issue for the current preview.",
+    "seed() correctly updates admin password hash when ADMIN_PASSWORD changes – good idempotent seeding.",
+    "bcrypt hashes generated via bcrypt.gensalt() -> $2b$ prefix (verified indirectly by successful login).",
+    "get_settings_doc always overrides api_base with PUBLIC_BASE_URL – any api_base sent in PUT body is silently overwritten. Minor; acceptable per design.",
+    "server.py is ~370 lines including inline README_TXT – acceptable but could split mikrotik/admin routes for maintainability.",
+    "No brute-force lockout on /api/auth/login (playbook mentions 5-fail lockout). Not part of stated feature list but flagging for security."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "admin@apltelecom.com.br / apl@2025 (seeded on startup)",
+  "seed_data_creation": "None persistent – any TEST_* plans created during tests were deleted; a Plano Master seed plan was inadvertently deleted by a Playwright last-index click and was re-created via API to restore original 3 seeded plans. Ad config restored to defaults.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Backend routes all under /api. Auth is httpOnly cookie 'access_token' (JWT HS256, 7d). All admin endpoints require the cookie or Bearer token. Public endpoints: GET /api/public/config, POST /api/public/access. MikroTik ZIP contains 6 files including LEIA-ME.txt and login.html has plans baked in. When writing UI tests that create plans with default order=0, note that new plans sort BEFORE seeded ones; do NOT use 'last delete button' heuristic – match by data-testid=delete-plan-<id> derived from the created plan id.",
+  "rca of the issue": "N/A – no functional bugs found."
+}

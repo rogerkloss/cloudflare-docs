@@ -1,0 +1,101 @@
+{
+  "design_system": {
+    "brand_name": "APL TELECOM",
+    "theme": {
+      "mode": "Light mode default for trustworthiness, with high-contrast electric blue accents. Dual-theme toggle recommended for Admin Dashboard."
+    },
+    "typography": {
+      "admin_dashboard": {
+        "headings": {
+          "font_family": "Outfit, sans-serif",
+          "instruction": "MUST use tight letter spacing (tracking-tight). DO NOT use Inter for headings."
+        },
+        "body": {
+          "font_family": "IBM Plex Sans, sans-serif",
+          "instruction": "Clean, readable, geometric. Use for all data tables, inputs, and forms."
+        }
+      },
+      "mikrotik_hotspot": {
+        "font_family": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+        "instruction": "CRITICAL: Users accessing the captive portal DO NOT HAVE INTERNET. Do not use external font CDNs (like Google Fonts). Rely entirely on system fonts."
+      },
+      "scale": {
+        "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight font-black",
+        "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+        "h3": "text-xl sm:text-2xl font-bold",
+        "body": "text-base leading-relaxed"
+      }
+    },
+    "colors": {
+      "archetype": "SWISS & HIGH-CONTRAST (Authority, Clarity, Trust)",
+      "primary": "#002FA7",
+      "primary_instruction": "International Klein Blue. Use for main branding, trusted elements, and admin active states.",
+      "accent_whatsapp": "#25D366",
+      "accent_whatsapp_instruction": "Strictly use for 'Contract via WhatsApp' CTA buttons on internet plan cards.",
+      "accent_highlight": "#F59E0B",
+      "background_admin": "#F8FAFC",
+      "background_hotspot": "#FFFFFF",
+      "text_main": "#0F172A",
+      "text_muted": "#64748B"
+    },
+    "surfaces": {
+      "admin_dashboard": {
+        "style": "Flat Solid (Data-focused)",
+        "instruction": "Use flat backgrounds with subtle borders (border-slate-200). Max 8px border-radius (rounded-md to rounded-lg). Avoid heavy shadows."
+      },
+      "mikrotik_hotspot": {
+        "style": "High-Contrast Cards",
+        "instruction": "Cards for internet plans should be bold, utilizing 1px subtle borders and shadow-sm. Highlighted plan gets a primary color border (border-2 border-[#002FA7])."
+      }
+    },
+    "layouts": {
+      "mikrotik_hotspot": {
+        "instruction": "Mobile-first priority (grid-cols-1). 99% of users will connect via mobile. Stack elements vertically.",
+        "spacing": "Generous spacing (p-6, p-8) between sections. Ensure touch targets for buttons are large (min 48px height)."
+      },
+      "admin_dashboard": {
+        "instruction": "High Density Grid for Analytics (grid-cols-1 md:grid-cols-3 lg:grid-cols-4). Tight gaps (gap-4 or gap-6). Every pixel must be utilized."
+      }
+    },
+    "components": {
+      "mikrotik_hotspot": {
+        "instruction": "Plain HTML/CSS. Build simple structure: Hero (Logo + Welcome), Advertisement Video (with countdown), Plans Showcase (Cards), Connect Button.",
+        "buttons": "Pill-shaped or rounded-lg, large padding, high contrast."
+      },
+      "admin_dashboard": {
+        "instruction": "Use Shadcn components for complex interactions. For .js files, adapt the UI components accordingly. Use Recharts for access statistics charts."
+      }
+    },
+    "media": {
+      "image_urls": {
+        "hero_background": {
+          "url": "https://images.unsplash.com/photo-1597733336794-12d05021d510?crop=entropy&cs=srgb&fm=jpg",
+          "description": "Abstract fiber optic lights. Use for Admin Dashboard login screen. DO NOT use on MikroTik portal unless converted to local asset, as no internet is available."
+        },
+        "user_mobile": {
+          "url": "https://images.unsplash.com/photo-1530698060343-ae5da1a26d7f?crop=entropy&cs=srgb&fm=jpg",
+          "description": "Woman using smartphone. Can be used for Admin Dashboard marketing sections or banners."
+        }
+      },
+      "icons": {
+        "library": "lucide-react",
+        "instruction": "Use lucide-react for the React Admin Dashboard. For MikroTik, use inline SVGs since external icon fonts won't load offline."
+      }
+    },
+    "accessibility": {
+      "contrast": "Ensure 4.5:1 contrast for all text. WhatsApp Green buttons MUST have dark text.",
+      "testing": "All interactive elements MUST include data-testid attribute. Example: data-testid='whatsapp-plan-button'."
+    },
+    "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+      "CRITICAL FOR MIKROTIK PORTAL: The MikroTik HTML pages MUST NOT rely on external CDNs (Tailwind CDN, Google Fonts, Unsplash Images) for their initial render, because users DO NOT HAVE INTERNET ACCESS until they click the login button! Provide plain HTML with inline CSS or an embedded <style> block using standard CSS.",
+      "For the Admin Dashboard, use React + Tailwind (.js files). Do not center everything. Use layered design elements with z-index hierarchy.",
+      "Avoid generic 'AI slop' aesthetics. Use optical alignment, generous spacing, and modern styling.",
+      "DO NOT use Inter for headings in the React app. Use Outfit.",
+      "DO NOT use pure transparent backgrounds for components where content scrolls underneath.",
+      "In the Admin Dashboard, use Sonner for toasts (ensure you refer to .js component paths, e.g., /app/src/components/ui/sonner.js).",
+      "Never use generic placeholder image services. Use local placeholders for MikroTik, and the provided Unsplash URLs for the Admin app.",
+      "For the MikroTik login flow, implement a fake timer (15s) mimicking an advertisement before showing the 'Liberar Internet' button.",
+      "Ensure the Admin Dashboard has full CRUD UI for Plans (Speed, Price, Features) and an Analytics view with charts."
+    ]
+  }
+}
